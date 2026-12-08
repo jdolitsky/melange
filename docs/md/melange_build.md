@@ -66,7 +66,7 @@ melange build [flags]
       --pipeline-dir string                                     directory used to extend defined built-in pipelines
       --pipeline-dirs strings                                   directories used to extend defined built-in pipelines
   -r, --repository-append strings                               path to extra repositories to include in the build environment
-      --rm[=true|false]                                         clean up intermediate artifacts (e.g. container images, temp dirs) (default true)
+      --rm[=true|false]                                         clean up intermediate artifacts (e.g. container images, temp dirs) and the workspace, after success as well as failure (default true)
       --runner string                                           which runner to use to enable running commands, default is based on your platform. Options are ["bubblewrap" "docker" "qemu"]
       --signing-key string                                      key to use for signing
       --source-credential-exempt-host strings                   hosts whose Authorization, sent by a git checkout, the -source package does not record as credentials (hosts the caller supplies a credential for itself, such as a mirror of public upstreams); exact match

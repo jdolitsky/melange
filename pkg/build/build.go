@@ -944,15 +944,18 @@ func (b *Build) BuildPackage(ctx context.Context) error {
 		}
 	}
 
-	// clean build environment
-	log.Debugf("cleaning workspacedir")
-	cleanEnv := map[string]string{}
-	if err := pr.runner.Run(ctx, pr.config, cleanEnv, append(shellEmptyDir, WorkDir)...); err != nil {
-		log.Warnf("unable to clean workspace: %s", err)
-	}
-	// if the Runner used WorkspaceDir as WorkDir, then this will be empty already.
-	if err := os.RemoveAll(b.WorkspaceDir); err != nil {
-		log.Warnf("unable to clean workspace: %s", err)
+	// clean build environment, unless --rm=false asked for it to be kept: a successful build's
+	// workspace holds the fetched and built sources, which a caller may want to inspect or scan.
+	if b.Remove {
+		log.Debugf("cleaning workspacedir")
+		cleanEnv := map[string]string{}
+		if err := pr.runner.Run(ctx, pr.config, cleanEnv, append(shellEmptyDir, WorkDir)...); err != nil {
+			log.Warnf("unable to clean workspace: %s", err)
+		}
+		// if the Runner used WorkspaceDir as WorkDir, then this will be empty already.
+		if err := os.RemoveAll(b.WorkspaceDir); err != nil {
+			log.Warnf("unable to clean workspace: %s", err)
+		}
 	}
 
 	// generate APKINDEX.tar.gz and sign it

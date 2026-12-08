@@ -79,7 +79,7 @@ func addBuildFlags(fs *pflag.FlagSet, flags *BuildFlags) {
 	fs.BoolVar(&flags.Debug, "debug", false, "enables debug logging of build pipelines")
 	fs.BoolVar(&flags.DebugRunner, "debug-runner", false, "when enabled, the builder pod will persist after the build succeeds or fails")
 	fs.BoolVarP(&flags.Interactive, "interactive", "i", false, "when enabled, attaches stdin with a tty to the pod on failure")
-	fs.BoolVar(&flags.Remove, "rm", true, "clean up intermediate artifacts (e.g. container images, temp dirs)")
+	fs.BoolVar(&flags.Remove, "rm", true, "clean up intermediate artifacts (e.g. container images, temp dirs) and the workspace, after success as well as failure")
 	fs.StringVar(&flags.CPU, "cpu", "", "default CPU resources to use for builds")
 	fs.StringVar(&flags.CPUModel, "cpumodel", "", "default memory resources to use for builds")
 	fs.StringVar(&flags.Disk, "disk", "", "disk size to use for builds")
